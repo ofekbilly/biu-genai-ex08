@@ -3,6 +3,13 @@
 
 This lab builds two Excel datasets from Wikipedia, turns each into a knowledge graph with [`graphify`](https://github.com/safishamsi/graphify), and measures whether the graph is cheaper or more accurate than reading the files directly. It then runs two Claude Code sessions that work together: one controlled from Chrome through **Remote Control**, and one acting as a **coordinator** that talks to its peer through local inter-session messaging.
 
+## Authors · צוות
+
+| Team member | GitHub |
+|---|---|
+| ofekbilly | [@ofekbilly](https://github.com/ofekbilly) |
+| MrShmallow99 | [@MrShmallow99](https://github.com/MrShmallow99) |
+
 **Main finding:** on small numeric tables, the knowledge graph cost **more** (11,000 vs. 7,000 tokens per question) and answered **worse** (no ratios vs. all 5). The break-even point is negative (≈ −7.7 questions).
 
 ---
