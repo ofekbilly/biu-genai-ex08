@@ -164,6 +164,22 @@ We asked the same question ("Nobel laureates per million inhabitants") twice, me
 | Querying both graphs | 11,000 | **Partial / none:** no numeric rows in the graphs |
 | Building both graphs (one-time, from `cost.json`) | 30,844 | — |
 
+#### Can the graph answer it? · האם הגרף יכול לענות?
+
+**Predict first:** do the two saved graphs hold enough information to calculate **Canada's** Nobel laureates per million inhabitants?
+
+<details>
+<summary><b>Reveal the evidence</b></summary>
+
+| Session | What `graph.json` kept for Canada | Verdict |
+|---|---|---|
+| A (`kg-a`, countries) | A `Canada` concept node in its own one-node community, with no population, year or date attribute. | No population, so there is no denominator. |
+| B (`kg-b`, Nobel) | A `Canada` node with one `references` edge from `Geoffrey Hinton`, and no laureate count on any node or edge. | One linked laureate is not Canada's real total, so there is no numerator. |
+
+**Answer: no.** The ratio cannot be computed for Canada, or for any of the 8 countries. Follow the evidence in [`kg-b/combined-answer.md`](kg-b/combined-answer.md#combined-table).
+
+</details>
+
 ```
 N = 30,844 / (7,000 − 11,000) = 30,844 / (−4,000) ≈ −7.7  →  no positive break-even
 ```
